@@ -1,0 +1,135 @@
+{% if product %}
+  {% assign banner_metafield = shop.metafields.custom.product_banner_data %}
+
+  {% if banner_metafield and banner_metafield.value != blank %}
+    {% assign banner_data = banner_metafield.value %}
+
+    {% if banner_data.product_ids != blank and banner_data.banner_html != blank %}
+      {% assign product_ids_array = banner_data.product_ids | split: ',' %}
+      {% assign show_banner = false %}
+
+      {% for pid in product_ids_array %}
+        {% assign pid_trimmed = pid | strip %}
+        {% assign current_pid = pid_trimmed | plus: 0 %}
+        {% if current_pid == product.id %}
+          {% assign show_banner = true %}
+          {% break %}
+        {% endif %}
+      {% endfor %}
+
+      {% if show_banner %}
+        {% assign opacity_value = block.settings.banner_opacity | default: 100 | times: 0.01 %}
+
+        <div style="margin: {{ block.settings.banner_margin | default: '15px 0' }}; opacity: {{ opacity_value }};">
+          <div
+            style="
+              display: inline-flex;
+              align-items: center;
+              gap: 8px;
+              background: {{ block.settings.background_color | default: '#006ecc' }};
+              padding: 6px 16px;
+              border-radius: 50px;
+              font-size: {{ block.settings.font_size | default: '12px' }};
+              font-weight: 500;
+              color: {{ block.settings.text_color | default: '#ffffff' }};
+              transition: all 0.3s ease;
+            "
+          >
+            {% if block.settings.show_icon %}
+              <span style="font-size: 14px;">{{ block.settings.icon_emoji | default: '🔥' }}</span>
+            {% endif %}
+
+            <div class="banner-content" style="letter-spacing: 0.3px;">
+              {{ banner_data.banner_html }}
+            </div>
+          </div>
+        </div>
+
+        <style>
+          .banner-content p {
+            margin: 0;
+            display: inline;
+          }
+          div[style*='display: inline-flex']:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+          }
+          @media (max-width: 768px) {
+            div[style*='display: inline-flex'] {
+              padding: 5px 14px !important;
+              font-size: 11px !important;
+            }
+            div[style*='display: inline-flex'] span {
+              font-size: 12px !important;
+            }
+          }
+        </style>
+      {% endif %}
+    {% endif %}
+  {% endif %}
+{% endif %}
+
+{% schema %}
+{
+  "name": "Product Badge",
+  "target": "section",
+  "settings": [
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#006ecc"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "label": "Font Size (px)",
+      "min": 10,
+      "max": 16,
+      "step": 1,
+      "default": 12
+    },
+    {
+      "type": "checkbox",
+      "id": "show_icon",
+      "label": "Show Icon",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "icon_emoji",
+      "label": "Icon Emoji",
+      "options": [
+        { "value": "🔥", "label": "🔥 Fire" },
+        { "value": "⭐", "label": "⭐ Star" },
+        { "value": "❤️", "label": "❤️ Heart" },
+        { "value": "💎", "label": "💎 Diamond" },
+        { "value": "🎁", "label": "🎁 Gift" },
+        { "value": "🚀", "label": "🚀 Rocket" },
+        { "value": "✨", "label": "✨ Sparkles" },
+        { "value": "⚡", "label": "⚡ Zap" },
+        { "value": "🏷️", "label": "🏷️ Tag" },
+        { "value": "💥", "label": "💥 Boom" },
+        { "value": "🎉", "label": "🎉 Party" },
+        { "value": "💰", "label": "💰 Money" }
+      ],
+      "default": "🔥"
+    },
+    {
+      "type": "range",
+      "id": "banner_opacity",
+      "label": "Opacity (%)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 100
+    }
+  ]
+}
+{% endschema %}

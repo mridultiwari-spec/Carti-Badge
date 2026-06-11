@@ -1,0 +1,31 @@
+# shopify.app.toml
+name = "Carti Badge"
+handle = "carti-badge"
+client_id = "f7a9193126c0ce831397377fdada105f"
+application_url = "https://5c72-150-129-146-122.ngrok-free.app/carti_badge"
+embedded = true
+
+[access_scopes]
+scopes = "read_online_store_pages,write_online_store_pages,read_products,write_products,read_themes,write_themes"
+
+[auth]
+redirect_urls = [
+  "https://5c72-150-129-146-122.ngrok-free.app/carti_badge"
+]
+
+[webhooks]
+api_version = "2024-10"
+
+[[webhooks.subscriptions]]
+topics = ["app/uninstalled"]
+uri = "/callbacks/app_uninstalled.php"
+
+[[webhooks.subscriptions]]
+compliance_topics = ["customers/redact", "customers/data_request", "shop/redact"]
+uri = "/callbacks/compliance.php"
+
+[[extensions]]
+type = "theme"
+name = "Product Banner"
+handle = "product-banner"
+path = "extensions/product-banner"

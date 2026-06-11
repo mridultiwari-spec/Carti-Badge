@@ -1,0 +1,12 @@
+{
+  "name": "product-banner-app",
+  "version": "1.0.0",
+  "dependencies": {
+    "@shopify/cli": "latest",
+    "@shopify/theme": "latest"
+  },
+  "scripts": {
+    "dev": "shopify app dev",
+    "deploy": "shopify app deploy"
+  }
+}
